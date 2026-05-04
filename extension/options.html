@@ -1,0 +1,63 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Glean Web — Settings</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="options">
+  <h1>Glean Web Settings</h1>
+  <form id="opts">
+    <div class="opt-row">
+      <label for="paused">Pause capture</label>
+      <select id="paused">
+        <option value="false">No — capture every page</option>
+        <option value="true">Yes — pause indexing</option>
+      </select>
+    </div>
+    <div class="opt-row">
+      <label for="rewriteEnabled">Query rewrite (Ollama)</label>
+      <select id="rewriteEnabled">
+        <option value="false">Off — embed your raw query</option>
+        <option value="true">On — let Ollama rewrite the query first</option>
+      </select>
+      <div class="hint">Default off: small local models tend to over-paraphrase short queries, hurting retrieval.</div>
+    </div>
+    <div class="opt-row">
+      <label for="chunkSize">Chunk size (words)</label>
+      <input id="chunkSize" type="number" min="64" max="2048">
+    </div>
+    <div class="opt-row">
+      <label for="chunkOverlap">Chunk overlap (words)</label>
+      <input id="chunkOverlap" type="number" min="0" max="512">
+    </div>
+    <div class="opt-row">
+      <label for="textModel">Text embedding model (transformers.js id)</label>
+      <input id="textModel" type="text">
+      <div class="hint">Default: Xenova/all-MiniLM-L6-v2 (384-dim). Changing this requires re-indexing.</div>
+    </div>
+    <div class="opt-row">
+      <label for="clipModel">Image embedding model</label>
+      <input id="clipModel" type="text">
+      <div class="hint">Default: Xenova/clip-vit-base-patch16 (512-dim).</div>
+    </div>
+    <div class="opt-row">
+      <label for="ollamaUrl">Ollama URL</label>
+      <input id="ollamaUrl" type="text">
+    </div>
+    <div class="opt-row">
+      <label for="ollamaModel">Ollama model</label>
+      <input id="ollamaModel" type="text">
+    </div>
+    <div class="opt-row">
+      <label for="excludePatterns">Exclude URL prefixes (one per line)</label>
+      <textarea id="excludePatterns" rows="4"></textarea>
+    </div>
+    <div class="opt-actions">
+      <button type="submit">Save</button>
+      <span id="saved" class="saved" style="display:none">Saved.</span>
+    </div>
+  </form>
+  <script src="options.js"></script>
+</body>
+</html>
